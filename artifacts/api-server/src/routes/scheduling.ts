@@ -19,14 +19,14 @@ function createIcsContent(
 
   const now = new Date();
   const uid = `booking-${bookingId}@pomgrenate.com`;
-  const summary = "Discovery Call with Bilel Bouraoui — Pomgrenate";
-  const description = `AI Strategy Discovery Call\\n\\nAttendee: ${attendeeEmail}\\nPhone: ${attendeePhone}\\n\\nBrief about their need:\\n${need}\\n\\nThis is a 25-minute discovery call to explore if Pomgrenate is the right fit for your AI strategy needs.`;
+  const summary = "Discovery Call with Bilel Bouraoui — Pomegranate";
+  const description = `AI Strategy Discovery Call\\n\\nAttendee: ${attendeeEmail}\\nPhone: ${attendeePhone}\\n\\nBrief about their need:\\n${need}\\n\\nThis is a 25-minute discovery call to explore if Pomegranate is the right fit for your AI strategy needs.`;
   const location = "Video call — link will be shared via email";
 
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Pomgrenate//AI Strategy//EN",
+    "PRODID:-//Pomegranate//AI Strategy//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:REQUEST",
     "BEGIN:VEVENT",
@@ -133,7 +133,7 @@ async function sendCalendarInvite(
     <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; background: #0C0608; color: #D4BFC2; padding: 40px;">
       <div style="border-left: 3px solid #C0143C; padding-left: 20px; margin-bottom: 30px;">
         <h1 style="color: #F8F0EE; font-size: 24px; margin: 0 0 8px;">Discovery Call Confirmed</h1>
-        <p style="color: #9A7A80; margin: 0; font-size: 13px; font-family: monospace; letter-spacing: 2px; text-transform: uppercase;">Pomgrenate · AI Strategy</p>
+        <p style="color: #9A7A80; margin: 0; font-size: 13px; font-family: monospace; letter-spacing: 2px; text-transform: uppercase;">Pomegranate · AI Strategy</p>
       </div>
       <p style="font-size: 15px; line-height: 1.7; margin-bottom: 24px;">
         Your 25-minute discovery call with Bilel Bouraoui has been confirmed.
@@ -151,13 +151,13 @@ async function sendCalendarInvite(
         If you need to reschedule, reply to this email.
       </p>
       <div style="margin-top: 40px; padding-top: 24px; border-top: 1px solid #2A1A1D;">
-        <p style="margin: 0; font-family: monospace; font-size: 10px; letter-spacing: 2px; color: #3A2428; text-transform: uppercase;">Pomgrenate · AI Strategy</p>
+        <p style="margin: 0; font-family: monospace; font-size: 10px; letter-spacing: 2px; color: #3A2428; text-transform: uppercase;">Pomegranate · AI Strategy</p>
       </div>
     </div>
   `;
 
   const rawEmail = buildMimeEmail({
-    from: '"Pomgrenate Booking" <bilel.buraway@gmail.com>',
+    from: '"Pomegranate Booking" <bilel.buraway@gmail.com>',
     to: [attendeeEmail, "bilel.buraway@gmail.com"],
     subject: `Discovery Call Confirmed — ${formatLocal(startTime)}`,
     html: htmlBody,

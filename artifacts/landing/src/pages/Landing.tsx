@@ -27,7 +27,7 @@ export default function Landing() {
             <path d="M24 18 C18 18 11 22 8 29 C5 36 7 44 13 49 C16 51.5 20 53 24 53 C28 53 32 51.5 35 49 C41 44 43 36 40 29 C37 22 30 18 24 18Z" fill="url(#fruitFill)"/>
             <ellipse cx="24" cy="18.5" rx="5.5" ry="1.5" fill="#8A0E2A" opacity="0.5"/>
           </svg>
-          <span className="font-display italic text-lg md:text-xl text-white tracking-tight">Pomgrenate</span>
+          <span className="font-display italic text-lg md:text-xl text-white tracking-tight">Pomegranate</span>
         </a>
         <div className="hidden md:flex items-center gap-8 font-mono text-[10px] tracking-[1.5px] uppercase">
           <a href="#about" className="text-dim hover:text-pale transition-colors">About</a>
@@ -41,11 +41,6 @@ export default function Landing() {
       <section id="hero" className="relative pt-[160px] pb-16 md:pt-[200px] md:pb-[120px] px-6 md:px-14 grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12 lg:gap-24 border-b border-rule min-h-[90vh]">
         <div className="flex flex-col justify-center">
           <Reveal>
-            <div className="font-mono text-[9px] md:text-[10px] tracking-[2px] uppercase text-mid mb-8 flex flex-wrap items-center gap-2">
-              <span className="text-white font-medium">Bilel Bouraoui</span>
-              <span className="text-dim">·</span>
-              <span>Founder of Pomgrenate · Former Principal PM, Mailchimp</span>
-            </div>
             <h1 className="font-display text-[40px] md:text-[64px] lg:text-[84px] leading-[1.05] tracking-[-2px] text-white mb-12">
               <span className="block">The AI strategy</span>
               <span className="block text-pale">that makes your company</span>
@@ -59,7 +54,7 @@ export default function Landing() {
                 Enterprise-grade AI strategy.<br/>Without the enterprise consultancy.
               </div>
               <p className="text-[13px] md:text-sm text-mid leading-relaxed mb-8">
-                Pomgrenate works with CEOs and leadership teams to design and execute the full AI transformation of their business — across strategy, products, operations, risk, and talent. The output is a durable competitive advantage, not a slide deck. Bilel leads every engagement personally.
+                Pomegranate works with CEOs and leadership teams to design and execute the full AI transformation of their business — across strategy, products, operations, risk, and talent. The output is a durable competitive advantage, not a slide deck. Bilel leads every engagement personally.
               </p>
               <div className="flex flex-wrap gap-4 mb-8">
                 <span className="font-mono text-[9px] text-dim uppercase tracking-wider px-3 py-1 border border-rule">6–12 week engagements</span>
@@ -139,7 +134,7 @@ export default function Landing() {
               </div>
               <div className="border-t border-rule pt-4">
                 <div className="font-display text-xl text-white tracking-tight mb-1">Bilel Bouraoui</div>
-                <div className="font-mono text-[9px] text-dim tracking-[2px] uppercase">Founder, Pomgrenate · Former Principal PM, Mailchimp</div>
+                <div className="font-mono text-[9px] text-dim tracking-[2px] uppercase">Founder, Pomegranate · Former Principal PM, Mailchimp</div>
               </div>
             </div>
             
@@ -150,7 +145,7 @@ export default function Landing() {
               <div className="space-y-6 text-[15px] text-mid leading-relaxed mb-12 max-w-[600px]">
                 <p>Bilel Bouraoui has spent 15 years at the intersection of AI, competitive strategy, and company building — from <strong className="text-pale font-medium">founding AI companies that were acquired</strong> to leading AI transformation at Intuit Mailchimp, one of the world's largest marketing platforms, reporting directly to the CPO.</p>
                 <p>He operates at the level where strategy becomes structure: <strong className="text-pale font-medium">how a company reorganizes itself around AI</strong>, how leadership decides where to move first, how boards get convinced, and how execution actually follows intent.</p>
-                <p>Pomgrenate works with a deliberately small number of companies. Every engagement is a genuine partnership — with Bilel's full attention, judgment, and accountability behind it.</p>
+                <p>Pomegranate works with a deliberately small number of companies. Every engagement is a genuine partnership — with Bilel's full attention, judgment, and accountability behind it.</p>
               </div>
               
               <div className="grid grid-cols-2 md:grid-cols-4 gap-[1px] bg-rule border border-rule">
@@ -307,7 +302,7 @@ export default function Landing() {
                 Not a consultancy.<br/>Not a framework.<br/><em className="italic rb-text">A strategic partner.</em>
               </h2>
               <p className="text-[15px] text-mid leading-[1.8]">
-                The large consultancies sell process. Pomgrenate sells judgment — the kind that comes from having been the person accountable for the outcome, at companies where getting it wrong meant existential risk.
+                The large consultancies sell process. Pomegranate sells judgment — the kind that comes from having been the person accountable for the outcome, at companies where getting it wrong meant existential risk.
               </p>
             </div>
             
@@ -315,8 +310,8 @@ export default function Landing() {
               {[
                 { icon: "⌘", title: "Operator credibility, not advisory distance", desc: "Bilel has founded AI companies from zero and led AI strategy inside an $18B public company. He brings the perspective of someone who has been accountable for outcomes." },
                 { icon: "◈", title: "Strategy that reaches the architecture", desc: "An MSc in Electrical Engineering, hands-on ML systems experience, and deep LLM product work means Bilel's strategic recommendations are grounded in what is technically achievable." },
-                { icon: "◎", title: "Whole-company transformation", desc: "Most AI advisors improve a product. Pomgrenate transforms a company — across strategy, products, operations, risk, and talent." },
-                { icon: "⬡", title: "Deliberate scarcity", desc: "Pomgrenate takes very few engagements. This is not a positioning choice — it is how quality is protected. Every client gets Bilel's direct attention." }
+                { icon: "◎", title: "Whole-company transformation", desc: "Most AI advisors improve a product. Pomegranate transforms a company — across strategy, products, operations, risk, and talent." },
+                { icon: "⬡", title: "Deliberate scarcity", desc: "Pomegranate takes very few engagements. This is not a positioning choice — it is how quality is protected. Every client gets Bilel's direct attention." }
               ].map(pt => (
                 <div key={pt.title} className="bg-ink p-8 flex gap-6 hover:bg-ink-2 transition-colors">
                   <span className="font-mono text-lg rb-text mt-[2px]">{pt.icon}</span>
@@ -416,7 +411,7 @@ export default function Landing() {
             <path d="M24 18 C18 18 11 22 8 29 C5 36 7 44 13 49 C16 51.5 20 53 24 53 C28 53 32 51.5 35 49 C41 44 43 36 40 29 C37 22 30 18 24 18Z" fill="#C0143C"/>
             <ellipse cx="24" cy="18.5" rx="5.5" ry="1.5" fill="#6A0818" opacity="0.5"/>
           </svg>
-          Pomgrenate<span className="not-italic rb-text"> · AI Strategy</span>
+          Pomegranate<span className="not-italic rb-text"> · AI Strategy</span>
         </div>
         <div className="font-mono text-[10px] text-dim tracking-[1.5px] uppercase text-center md:text-right">
           © {new Date().getFullYear()} · Bilel Bouraoui · All rights reserved

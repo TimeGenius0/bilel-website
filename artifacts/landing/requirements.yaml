@@ -1,0 +1,14 @@
+packages:
+  "framer-motion": "For premium scroll reveal animations and micro-interactions"
+  "date-fns": "For calendar logic and time formatting in the booking widget"
+  "clsx": "For conditional tailwind class merging"
+  "tailwind-merge": "For merging tailwind classes safely"
+
+images:
+  - path: "artifacts/landing/public/images/portrait.png"
+    description: "Professional headshot portrait of a male executive, dark moody lighting, luxury editorial style, subtle burgundy and crimson rim lighting, black background, high end corporate aesthetic"
+    aspect_ratio: "3:4"
+
+notes:
+  - Using generated API hooks from @workspace/api-client-react for slots and bookings
+  - Landing page requires no authentication

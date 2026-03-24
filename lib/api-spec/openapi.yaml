@@ -1,6 +1,5 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
   description: API specification
@@ -10,6 +9,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: scheduling
+    description: Appointment scheduling
 paths:
   /healthz:
     get:
@@ -24,6 +25,65 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /slots:
+    get:
+      operationId: getSlots
+      tags: [scheduling]
+      summary: Get available slots
+      description: Returns available appointment time slots
+      parameters:
+        - name: month
+          in: query
+          schema:
+            type: string
+          description: "Month in YYYY-MM format (optional, returns upcoming slots if not provided)"
+      responses:
+        "200":
+          description: List of available slots
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  slots:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Slot"
+                required:
+                  - slots
+
+  /book:
+    post:
+      operationId: bookSlot
+      tags: [scheduling]
+      summary: Book an appointment slot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookingRequest"
+      responses:
+        "200":
+          description: Booking confirmed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BookingResponse"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Slot no longer available
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +94,61 @@ components:
       required:
         - status
 
+    Slot:
+      type: object
+      properties:
+        id:
+          type: string
+        startTime:
+          type: string
+          format: date-time
+        endTime:
+          type: string
+          format: date-time
+        available:
+          type: boolean
+      required:
+        - id
+        - startTime
+        - endTime
+        - available
+
+    BookingRequest:
+      type: object
+      properties:
+        slotId:
+          type: string
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        need:
+          type: string
+      required:
+        - slotId
+        - email
+        - phone
+        - need
+
+    BookingResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        bookingId:
+          type: string
+        message:
+          type: string
+      required:
+        - success
+        - bookingId
+        - message
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error

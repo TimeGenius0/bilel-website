@@ -8,3 +8,38 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface Slot {
+  id: string;
+  startTime: string;
+  endTime: string;
+  available: boolean;
+}
+
+export interface BookingRequest {
+  slotId: string;
+  email: string;
+  phone: string;
+  need: string;
+}
+
+export interface BookingResponse {
+  success: boolean;
+  bookingId: string;
+  message: string;
+}
+
+export interface ErrorResponse {
+  error: string;
+}
+
+export type GetSlotsParams = {
+  /**
+   * Month in YYYY-MM format (optional, returns upcoming slots if not provided)
+   */
+  month?: string;
+};
+
+export type GetSlots200 = {
+  slots: Slot[];
+};

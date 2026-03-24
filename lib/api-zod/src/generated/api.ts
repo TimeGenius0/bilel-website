@@ -14,3 +14,43 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Returns available appointment time slots
+ * @summary Get available slots
+ */
+export const GetSlotsQueryParams = zod.object({
+  month: zod.coerce
+    .string()
+    .optional()
+    .describe(
+      "Month in YYYY-MM format (optional, returns upcoming slots if not provided)",
+    ),
+});
+
+export const GetSlotsResponse = zod.object({
+  slots: zod.array(
+    zod.object({
+      id: zod.string(),
+      startTime: zod.date(),
+      endTime: zod.date(),
+      available: zod.boolean(),
+    }),
+  ),
+});
+
+/**
+ * @summary Book an appointment slot
+ */
+export const BookSlotBody = zod.object({
+  slotId: zod.string(),
+  email: zod.string().email(),
+  phone: zod.string(),
+  need: zod.string(),
+});
+
+export const BookSlotResponse = zod.object({
+  success: zod.boolean(),
+  bookingId: zod.string(),
+  message: zod.string(),
+});

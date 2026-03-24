@@ -6,4 +6,10 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./bookingRequest";
+export * from "./bookingResponse";
+export * from "./errorResponse";
+export * from "./getSlots200";
+export * from "./getSlotsParams";
 export * from "./healthStatus";
+export * from "./slot";

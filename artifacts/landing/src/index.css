@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme inline {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Playfair Display', serif;
+  --font-mono: 'DM Mono', monospace;
+
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-rule-hi: var(--rule-hi);
+  --color-dim: var(--dim);
+  --color-mid: var(--mid);
+  --color-pale: var(--pale);
+  --color-white: var(--white);
+  
+  --color-background: var(--ink);
+  --color-foreground: var(--white);
+  --color-border: var(--rule);
+  --color-card: var(--ink-2);
+  --color-card-foreground: var(--white);
+  --color-muted: var(--ink-2);
+  --color-muted-foreground: var(--mid);
+}
+
+:root {
+  --ink: #0C0608;
+  --ink-2: #130A0C;
+  --ink-3: #1C1012;
+  --rule: #2A1A1D;
+  --rule-hi: #3A2428;
+  --dim: #6B4A50;
+  --mid: #9A7A80;
+  --pale: #D4BFC2;
+  --white: #F8F0EE;
+  --rainbow: linear-gradient(90deg, #C0143C, #E8365D, #F4724A, #F5A623, #A0155A, #C0143C);
+}
+
+@layer base {
+  body {
+    @apply bg-ink text-white font-sans antialiased overflow-x-hidden;
+    /* Custom cursor is handled by JS, but hide default cursor on non-touch devices */
+    @media (pointer: fine) {
+      cursor: none;
+    }
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer utilities {
+  .rb-text {
+    background: var(--rainbow);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rb-shift 6s linear infinite;
+  }
+  
+  .rb-bg {
+    background: var(--rainbow);
+    background-size: 300% auto;
+    animation: rb-shift 6s linear infinite;
+  }
+
+  .rb-border {
+    background: linear-gradient(var(--ink-2), var(--ink-2)) padding-box,
+                var(--rainbow) border-box;
+    border: 1px solid transparent;
+  }
+
+  .rb-border-hover:hover {
+    background: linear-gradient(var(--ink-2), var(--ink-2)) padding-box,
+                var(--rainbow) border-box;
+    border: 1px solid transparent;
+  }
+}
+
+@keyframes rb-shift {
+  to { background-position: 300% center; }
+}
+
+/* Base custom cursor styling */
+.cur-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--white);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+
+.cur-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--rule-hi);
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, border-color 0.2s;
+}
+
+@media (pointer: coarse) {
+  .cur-dot, .cur-ring {
+    display: none;
+  }
+}

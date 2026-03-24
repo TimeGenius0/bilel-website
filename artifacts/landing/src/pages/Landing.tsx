@@ -131,7 +131,7 @@ export default function Landing() {
             <div>
               <div className="w-full aspect-[3/4] relative overflow-hidden bg-ink-2 border border-rule mb-6 group">
                 <img 
-                  src={`${import.meta.env.BASE_URL}images/portrait.png`} 
+                  src={`${import.meta.env.BASE_URL}images/bilel-photo.jpg`} 
                   alt="Bilel Bouraoui" 
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
@@ -258,7 +258,7 @@ export default function Landing() {
         <div className="max-w-[1200px] mx-auto">
           <div className="font-mono text-[10px] uppercase tracking-[2px] text-dim mb-16 relative pl-12 before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:w-8 before:h-[1px] before:bg-rule-hi">Selected transformations</div>
           
-          <Reveal className="grid grid-cols-1 md:grid-cols-3 gap-[1px] bg-rule border border-rule">
+          <Reveal className="grid grid-cols-1 md:grid-cols-2 gap-[1px] bg-rule border border-rule">
             {[
               {
                 tag: "Global MarTech Platform · $18B Revenue",
@@ -266,13 +266,6 @@ export default function Landing() {
                 metric: "New revenue opportunity — validated in 90 days",
                 challenge: "Intuit Mailchimp had reached the ceiling of a batch-and-blast model. To compete in the next era, it needed to become an AI-native marketing platform — a transformation that touched product, operations, trust infrastructure, and the company's entire view of what it was selling.",
                 approach: "Bilel led the AI strategy across the full business: agentic campaign execution, intelligent content generation, and a recommendation engine that surfaced a $10M+ annual revenue opportunity within a single quarter. In parallel, he designed the GenAI governance framework adopted across the 18,000-person organization."
-              },
-              {
-                tag: "AI Fintech Startup · Acquired",
-                val: "Acquired",
-                metric: "From commodity to category winner",
-                challenge: "A financial services startup had a product that worked but a business that wasn't winning. Its core technology — a rule-based recommendation engine — was structurally incapable of differentiation. Without a fundamental rethink of the AI layer, the company was on a path to irrelevance.",
-                approach: "Bilel co-founded and led the strategic repositioning: rebuilding the core product around a continuously learning ML recommendation engine, reframing the value proposition around measurable revenue outcomes, and executing a GTM motion that demonstrated those outcomes at scale."
               },
               {
                 tag: "EdTech Platform · YC-Backed",

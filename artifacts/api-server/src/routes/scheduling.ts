@@ -2,7 +2,7 @@ import { Router, type IRouter } from "express";
 import { db, slotsTable, bookingsTable } from "@workspace/db";
 import { eq, and, gte, lt, asc } from "drizzle-orm";
 import { BookSlotBody, GetSlotsQueryParams } from "@workspace/api-zod";
-import nodemailer from "nodemailer";
+import { getUncachableGmailClient } from "../gmail-client";
 
 const router: IRouter = Router();
 
@@ -52,6 +52,64 @@ function createIcsContent(
   ].join("\r\n");
 }
 
+function formatLocal(d: Date) {
+  return d.toLocaleString("en-US", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "America/Los_Angeles",
+    timeZoneName: "short",
+  });
+}
+
+function buildMimeEmail(opts: {
+  from: string;
+  to: string[];
+  subject: string;
+  html: string;
+  icsContent: string;
+}): string {
+  const boundary = `boundary_${Date.now().toString(36)}`;
+  const icsBoundary = `ics_${Date.now().toString(36)}`;
+  const lines: string[] = [
+    `From: ${opts.from}`,
+    `To: ${opts.to.join(", ")}`,
+    `Subject: ${opts.subject}`,
+    "MIME-Version: 1.0",
+    `Content-Type: multipart/mixed; boundary="${boundary}"`,
+    "",
+    `--${boundary}`,
+    `Content-Type: multipart/alternative; boundary="${icsBoundary}"`,
+    "",
+    `--${icsBoundary}`,
+    "Content-Type: text/html; charset=utf-8",
+    "Content-Transfer-Encoding: quoted-printable",
+    "",
+    opts.html,
+    "",
+    `--${icsBoundary}`,
+    'Content-Type: text/calendar; charset=utf-8; method=REQUEST; name="invite.ics"',
+    "Content-Transfer-Encoding: base64",
+    "",
+    Buffer.from(opts.icsContent, "utf-8").toString("base64"),
+    "",
+    `--${icsBoundary}--`,
+    "",
+    `--${boundary}`,
+    'Content-Type: application/octet-stream; name="discovery-call.ics"',
+    "Content-Transfer-Encoding: base64",
+    'Content-Disposition: attachment; filename="discovery-call.ics"',
+    "",
+    Buffer.from(opts.icsContent, "utf-8").toString("base64"),
+    "",
+    `--${boundary}--`,
+  ];
+  return lines.join("\r\n");
+}
+
 async function sendCalendarInvite(
   attendeeEmail: string,
   attendeePhone: string,
@@ -60,13 +118,7 @@ async function sendCalendarInvite(
   endTime: Date,
   bookingId: number
 ) {
-  const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-      user: process.env.GMAIL_USER || "bilel.buraway@gmail.com",
-      pass: process.env.GMAIL_APP_PASSWORD,
-    },
-  });
+  const gmail = await getUncachableGmailClient();
 
   const icsContent = createIcsContent(
     startTime,
@@ -77,69 +129,51 @@ async function sendCalendarInvite(
     bookingId
   );
 
-  const formatLocal = (d: Date) => {
-    const pst = new Date(
-      d.toLocaleString("en-US", { timeZone: "America/Los_Angeles" })
-    );
-    return pst.toLocaleString("en-US", {
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-      timeZone: "America/Los_Angeles",
-      timeZoneName: "short",
-    });
-  };
+  const htmlBody = `
+    <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; background: #0C0608; color: #D4BFC2; padding: 40px;">
+      <div style="border-left: 3px solid #C0143C; padding-left: 20px; margin-bottom: 30px;">
+        <h1 style="color: #F8F0EE; font-size: 24px; margin: 0 0 8px;">Discovery Call Confirmed</h1>
+        <p style="color: #9A7A80; margin: 0; font-size: 13px; font-family: monospace; letter-spacing: 2px; text-transform: uppercase;">Pomgrenate · AI Strategy</p>
+      </div>
+      <p style="font-size: 15px; line-height: 1.7; margin-bottom: 24px;">
+        Your 25-minute discovery call with Bilel Bouraoui has been confirmed.
+      </p>
+      <div style="background: #130A0C; border: 1px solid #2A1A1D; padding: 24px; margin-bottom: 24px;">
+        <p style="margin: 0 0 8px; font-family: monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #C0143C;">Date &amp; Time</p>
+        <p style="margin: 0; color: #F8F0EE; font-size: 16px;">${formatLocal(startTime)}</p>
+      </div>
+      <div style="background: #130A0C; border: 1px solid #2A1A1D; padding: 24px; margin-bottom: 24px;">
+        <p style="margin: 0 0 8px; font-family: monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #C0143C;">Your Topic</p>
+        <p style="margin: 0; color: #D4BFC2; font-size: 14px; line-height: 1.6;">${need}</p>
+      </div>
+      <p style="font-size: 13px; color: #6B4A50; line-height: 1.6;">
+        A calendar invite has been attached to this email. The video call link will be shared separately.
+        If you need to reschedule, reply to this email.
+      </p>
+      <div style="margin-top: 40px; padding-top: 24px; border-top: 1px solid #2A1A1D;">
+        <p style="margin: 0; font-family: monospace; font-size: 10px; letter-spacing: 2px; color: #3A2428; text-transform: uppercase;">Pomgrenate · AI Strategy</p>
+      </div>
+    </div>
+  `;
 
-  const mailOptions = {
-    from: `"Pomgrenate Booking" <${process.env.GMAIL_USER || "bilel.buraway@gmail.com"}>`,
+  const rawEmail = buildMimeEmail({
+    from: '"Pomgrenate Booking" <bilel.buraway@gmail.com>',
     to: [attendeeEmail, "bilel.buraway@gmail.com"],
     subject: `Discovery Call Confirmed — ${formatLocal(startTime)}`,
-    html: `
-      <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; background: #0C0608; color: #D4BFC2; padding: 40px;">
-        <div style="border-left: 3px solid #C0143C; padding-left: 20px; margin-bottom: 30px;">
-          <h1 style="color: #F8F0EE; font-size: 24px; margin: 0 0 8px;">Discovery Call Confirmed</h1>
-          <p style="color: #9A7A80; margin: 0; font-size: 13px; font-family: monospace; letter-spacing: 2px; text-transform: uppercase;">Pomgrenate · AI Strategy</p>
-        </div>
-        <p style="font-size: 15px; line-height: 1.7; margin-bottom: 24px;">
-          Your 25-minute discovery call with Bilel Bouraoui has been confirmed.
-        </p>
-        <div style="background: #130A0C; border: 1px solid #2A1A1D; padding: 24px; margin-bottom: 24px;">
-          <p style="margin: 0 0 8px; font-family: monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #C0143C;">Date & Time</p>
-          <p style="margin: 0; color: #F8F0EE; font-size: 16px;">${formatLocal(startTime)}</p>
-        </div>
-        <div style="background: #130A0C; border: 1px solid #2A1A1D; padding: 24px; margin-bottom: 24px;">
-          <p style="margin: 0 0 8px; font-family: monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #C0143C;">Your Topic</p>
-          <p style="margin: 0; color: #D4BFC2; font-size: 14px; line-height: 1.6;">${need}</p>
-        </div>
-        <p style="font-size: 13px; color: #6B4A50; line-height: 1.6;">
-          A calendar invite has been attached to this email. The video call link will be shared separately. 
-          If you need to reschedule, reply to this email.
-        </p>
-        <div style="margin-top: 40px; padding-top: 24px; border-top: 1px solid #2A1A1D;">
-          <p style="margin: 0; font-family: monospace; font-size: 10px; letter-spacing: 2px; color: #3A2428; text-transform: uppercase;">Pomgrenate · AI Strategy · bilel-bouraoui.com</p>
-        </div>
-      </div>
-    `,
-    alternatives: [
-      {
-        contentType: "text/calendar",
-        content: icsContent,
-        encoding: "utf-8",
-      },
-    ],
-    attachments: [
-      {
-        filename: "discovery-call.ics",
-        content: Buffer.from(icsContent, "utf-8"),
-        contentType: "text/calendar",
-      },
-    ],
-  };
+    html: htmlBody,
+    icsContent,
+  });
 
-  await transporter.sendMail(mailOptions);
+  const encoded = Buffer.from(rawEmail)
+    .toString("base64")
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
+
+  await gmail.users.messages.send({
+    userId: "me",
+    requestBody: { raw: encoded },
+  });
 }
 
 router.get("/slots", async (req, res) => {
